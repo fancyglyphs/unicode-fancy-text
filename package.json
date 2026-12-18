@@ -1,0 +1,13 @@
+{
+  "name": "unicode-fancy-text",
+  "version": "1.0.0",
+  "description": "Turn plain text into Unicode fancy text styles (bold, italic, script, fraktur, double-struck, bubble, small caps) that survive copy and paste. No dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "scripts": { "test": "node test.js" },
+  "keywords": ["unicode", "fancy-text", "font-generator", "text-styles", "bold-text", "cursive", "fraktur", "small-caps"],
+  "homepage": "https://fancyglyphs.com/",
+  "license": "MIT",
+  "engines": { "node": ">=14" }
+}
