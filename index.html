@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unicode-fancy-text demo: Unicode bold, script, fraktur and more</title>
+<meta name="description" content="Live demo of unicode-fancy-text, a small JavaScript library that converts plain text into 16 Unicode fancy text styles that survive copy and paste.">
+<link rel="canonical" href="https://fancyglyphs.github.io/unicode-fancy-text/">
+<style>
+  :root{--bg:#F5F2E9;--card:#FEFDF9;--ink:#1D1C1A;--sub:#45443F;--line:#ddd6c4;--red:#B8321C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+  .kicker{color:var(--red);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+  h1{font:800 clamp(30px,5vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:10px 0 12px}
+  p.lead{color:var(--sub);font-size:18px;margin:0 0 26px}
+  label{font-weight:600;display:block;margin-bottom:8px}
+  textarea{width:100%;min-height:70px;padding:14px 16px;font-family:inherit;font-size:18px;line-height:1.4;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+  textarea:focus{outline:3px solid #e9b8ad;outline-offset:1px}
+  .list{margin-top:22px;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+  .row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .name{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--sub)}
+  .out{font-size:22px;overflow-wrap:anywhere}
+  button{font-family:inherit;font-weight:600;font-size:14px;padding:8px 14px;border-radius:9px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;min-width:74px}
+  button:hover{background:var(--ink);color:var(--bg)}
+  button.done{background:var(--red);border-color:var(--red);color:#fff}
+  h2{font:700 24px/1.2 Georgia,"Times New Roman",serif;margin:44px 0 10px}
+  pre{background:#1D1C1A;color:#f3efe4;padding:16px 18px;border-radius:12px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  a{color:var(--red)}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+  @media (max-width:600px){.row{grid-template-columns:1fr auto}.name{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Open-source demo</div>
+  <h1>unicode-fancy-text</h1>
+  <p class="lead">Type below to see your text in 16 Unicode styles. Each styled letter is a real Unicode character, so it keeps its look when you paste it into Instagram, Discord or a game name.</p>
+
+  <label for="input">Your text</label>
+  <textarea id="input" spellcheck="false">Hello world 123</textarea>
+
+  <div class="list" id="list" aria-live="polite"></div>
+
+  <h2>Use it in your own project</h2>
+  <p>The whole library is one file with no dependencies. Copy <code>index.js</code> from the <a href="https://github.com/fancyglyphs/unicode-fancy-text">GitHub repository</a>, then:</p>
+<pre>import { fancy, plain, styles } from './index.js';
+
+fancy('Hello', 'script');   // ℋℯ𝓁𝓁ℴ
+plain('𝓕𝓪𝓷𝓬𝔂');            // "Fancy"</pre>
+  <p>It fills the letters Unicode left out of the math alphabets (such as ℬ, ℌ and ℝ), so you never get an empty box. The README explains the details, and so does this write-up on <a href="https://dev.to/fancyglyphs/how-fancy-text-generators-actually-work-its-just-unicode-60a">how fancy text generators work</a>.</p>
+
+  <h2>Need more styles?</h2>
+  <p>This demo shows the 16 base styles in the library. For 187 styles, including decorated, cute, aesthetic and Discord-friendly fonts, use <a href="https://fancyglyphs.com/">Fancy Glyphs, the free fancy text generator</a> this library comes from.</p>
+
+  <footer>MIT licensed. Made by <a href="https://fancyglyphs.com/">Fancy Glyphs</a>. A note on accessibility: screen readers may read styled letters as math symbols, so keep important text plain.</footer>
+</main>
+<script type="module">
+  import { fancy, styles } from './index.js';
+  const input = document.getElementById('input');
+  const list = document.getElementById('list');
+  const rows = styles.map((s) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<span class="name">${s}</span><span class="out"></span><button type="button">Copy</button>`;
+    const out = row.querySelector('.out');
+    const btn = row.querySelector('button');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(out.textContent); }
+      catch { const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
+      btn.textContent = 'Copied'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1200);
+    });
+    list.appendChild(row);
+    return { s, out };
+  });
+  const render = () => { const t = input.value || 'Hello world 123'; rows.forEach(({ s, out }) => { out.textContent = fancy(t, s); }); };
+  input.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>
