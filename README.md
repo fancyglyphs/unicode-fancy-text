@@ -1,5 +1,7 @@
 # unicode-fancy-text
 
+**[Live demo](https://fancyglyphs.github.io/unicode-fancy-text/)**: try all 16 styles in your browser.
+
 Turn plain text into Unicode "fancy" styles like 𝐛𝐨𝐥𝐝, 𝓈𝒸𝓇𝒾𝓅𝓉, 𝔣𝔯𝔞𝔨𝔱𝔲𝔯, 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜, ⓑⓤⓑⓑⓛⓔ and ꜱᴍᴀʟʟ ᴄᴀᴘꜱ.
 
 These are not fonts. Each styled letter is its own Unicode character, so the style survives copy and paste into Instagram, Discord, X, TikTok or a game name. One small file, no dependencies.
